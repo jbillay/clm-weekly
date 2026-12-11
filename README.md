@@ -11,9 +11,15 @@ clm-weekly/
    └─ skills/
       └─ clm-weekly-briefing/
          ├─ SKILL.md
+         ├─ references/
+         │  ├─ sources.md   ← source groups swept every week (domain-scoped)
+         │  └─ queries.md   ← open-web queries, EN + FR, some on a 12-month window
          └─ assets/
             └─ email-template.html
 ```
+
+When the briefing misses something important, add the source to
+`sources.md` or the phrase that would have found it to `queries.md`.
 
 Clone this repository and Claude Code picks the skill up automatically from
 `.claude/skills/`.
@@ -22,16 +28,21 @@ Clone this repository and Claude Code picks the skill up automatically from
 
 Searches the last 7 days across three streams — AML/KYC regulation and
 enforcement, Fenergo and competitor vendor moves, and AI applied to compliance —
-then renders the result into the bundled HTML email template and sends it via
-the configured mail connector.
+plus up to three essential reports from the last 12 months that haven't been
+sent before, then renders the result into the bundled HTML email template and
+sends it via the configured mail connector.
 
 ## Routine prompt
 
 Once the repo is connected:
 
-> Run the clm-weekly-briefing skill from the cloned repository. Search in
-> English, French and German. Send the finished HTML email to [your address]
-> using the Gmail connector.
+> Run the weekly CLM briefing. Read
+> .claude/skills/clm-weekly-briefing/SKILL.md from the cloned repository and
+> follow it exactly, including the references/ files and the template. Send
+> the finished HTML via the Gmail connector to [your address], subject
+> "CLM Weekly — [week of DD MMM YYYY]". If sending fails, write the HTML to
+> clm-weekly-YYYY-MM-DD.html in the working directory and state the failure
+> plainly. Make no commits and open no pull requests.
 
 ## Notes on the conversion
 
