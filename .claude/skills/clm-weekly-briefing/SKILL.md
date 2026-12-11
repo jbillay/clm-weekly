@@ -1,6 +1,6 @@
 ---
 name: clm-weekly-briefing
-description: Produces Jeremy's weekly CLM intelligence briefing — searches the last 7 days of KYC/AML regulation, Fenergo and competitor vendor news, and AI-in-compliance developments, then renders it into an HTML email. Use this skill whenever the user asks for the CLM weekly, the weekly briefing, the compliance digest, the veille, or a KYC/AML news roundup — and always when running the weekly briefing routine, even if the request is phrased loosely ("what happened this week", "run the Monday email"). Do not improvise a different format when this skill applies.
+description: Produces Jeremy's weekly CLM intelligence briefing — searches the last 7 days of KYC/AML regulation, Fenergo and competitor vendor news, and AI-in-compliance developments, plus essential reports from the last 12 months, then renders it into an HTML email. Use this skill whenever the user asks for the CLM weekly, the weekly briefing, the compliance digest, the veille, or a KYC/AML news roundup — and always when running the weekly briefing routine, even if the request is phrased loosely ("what happened this week", "run the Monday email"). Do not improvise a different format when this skill applies.
 ---
 
 # CLM Weekly Briefing
@@ -50,19 +50,57 @@ crime compliance.
 General AI and agent tooling — model releases, MCP, developer tooling — is
 deliberately out of scope. Do not add it, even on a quiet week.
 
+## Time windows
+
+- **Client watch and the three streams:** published in the last 7 days.
+- **Essential reading:** published in the last 12 months and not already sent
+  (see step 0 below). Up to 3 items. Reserved for substantive reports a CLM
+  practice head would be expected to have read: consultancy or analyst
+  research, regulator thematic reviews, industry-body papers. Agentic AI in
+  KYC/AML/onboarding is the priority. It carries reports, not news. Never use
+  it to pad a quiet week with old stories.
+
 ## Search
 
-1. Run 2–3 searches per stream, scoped to the last 7 days. Include the current
-   year in date-sensitive queries.
-2. Prioritise primary sources: regulator publications and press releases,
-   vendor newsrooms and release notes, filings. Then the trade press that
-   breaks news — Finextra, AML Intelligence, Regulation Asia, Banking Risk &
-   Regulation.
-3. Search in English **and** in French, German and Dutch where the story is
-   European. Report in English; note the source language in brackets when it
-   isn't English.
-4. Skip opinion pieces, listicles, vendor thought-leadership with no news
-   behind it, and rehashed summaries of items older than 7 days.
+Search is where this routine misses things, so do not shortcut it. Expect
+roughly 30–40 searches in a normal week. Use WebSearch's "extended" mode where
+it is available, and run independent searches in parallel.
+
+0. **Dedupe against past issues first.** Search the mailbox for the last six
+   emails whose subject starts "CLM Weekly" and collect every URL already sent.
+   Never send any of them again. If the mailbox cannot be read, continue and
+   say so in the footer.
+1. **Source sweep.** Read `references/sources.md`. For each source group, run
+   each of the group's queries with `allowed_domains` set to that group's
+   domains. This is how reports and releases that never reach the news cycle
+   are found. Groups marked `[12m]` are also swept without the 7-day limit,
+   to feed Essential reading.
+2. **Query list.** Read `references/queries.md` and run every query in every
+   language listed for it. Queries marked `[12m]` also run without the 7-day
+   limit. Include the current year in date-sensitive queries.
+3. **Follow-up.** For each strong item, run one more search for the primary
+   source, the underlying report, or material reactions.
+
+Rules for what you find:
+
+1. Prioritise primary sources: regulator publications and press releases,
+   vendor newsrooms and release notes, filings, the report itself. Then the
+   trade press that breaks news — Finextra, AML Intelligence, Regulation Asia,
+   Banking Risk & Regulation.
+2. Search in English **and** French for every stream; add German and Dutch
+   where the story is European. Report in English; note the source language
+   in brackets when it isn't English.
+3. Skip opinion pieces, listicles, vendor marketing with no news behind it,
+   and rehashed summaries of items older than the window.
+   **Do not skip substantive research.** A report from a consultancy, analyst
+   firm, regulator or industry body that carries new data, a framework, survey
+   results or named deployments is an item. In Stream 3 especially, this is
+   often the most important material of the week.
+4. **Verify the publication date on the page itself** (fetch it) whenever the
+   search result does not show it clearly — consultancy and regulator pages
+   often have no date in the snippet. Do not drop an item only because the
+   snippet lacks a date; drop it if the page has no date or the date falls
+   outside the window, and count it in the footer.
 5. Deduplicate: one item per underlying story, citing the strongest source.
 6. **Capture the exact article URL as you find it.** Link to the specific page
    — the regulator's actual publication, the vendor's actual release note, the
@@ -97,11 +135,19 @@ Sections, in template order:
   source line reading `JURISDICTION · BODY · DD MMM · linked domain`.
   If a stream is empty: "No material developments this week," plus a short
   note on what was searched.
+- **Essential reading** — up to 3 reports from the last 12 months, not
+  previously sent. Each: linked title, one sentence on what it argues or
+  finds, one sentence on why it matters for a CLM delivery practice, and the
+  source line reading `PUBLISHER · PUBLISHED DD MMM YYYY · linked domain`. If
+  there is nothing that clears the bar, delete the block entirely — no empty
+  state.
 - **Newsletter candidates** — 2–3 items from above that could carry a full
   piece, each with a one-line angle and what additional reporting or data it
   would need.
 - **Footer** — assembly time, number of searches run, source languages
-  covered. This is an audit line. Keep it accurate.
+  covered, source groups swept, URLs skipped as already sent, items dropped
+  for a missing or out-of-window date, and whether the past-issue check ran.
+  This is an audit line. Keep it accurate.
 
 Stream accents are fixed: carmine for regulation, teal for vendor, indigo for
 AI. Stream item counts are the real counts, including zero. Delete the dashed
@@ -113,7 +159,7 @@ sample-notice row at the top of the template.
   adjectives.
 - Every bullet answers two questions: what changed, and what it means for
   someone delivering regulated CLM programmes.
-- Total body copy under 800 words.
+- Total body copy under 900 words, Essential reading included.
 - **No item ships without a working link to the original.** If you cannot
   produce a URL you actually retrieved during this run, drop the item. Do not
   reconstruct, guess, or assemble a URL from memory. A shorter briefing of
